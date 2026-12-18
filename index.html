@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="nightshadow">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>John Lucas's 7th Birthday — Dragon Rider Summons</title>
+  <meta name="description" content="You're invited to John Lucas's 7th Birthday on Thursday, January 7, 2027 (2:00 PM - 5:00 PM) at Zone 5, Sto. Domingo, Calabanga, Camarines Sur!" />
+
+  <!-- Open Graph / Mobile Messenger Link Preview -->
+  <meta property="og:title" content="John Lucas Turns 7! — Dragon Rider Birthday Invitation" />
+  <meta property="og:description" content="Thursday, January 7, 2027 • 2:00 PM - 5:00 PM • Zone 5, Sto. Domingo, Calabanga, Camarines Sur • Dress Code: Wear Your Best" />
+  <meta property="og:type" content="website" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;800;900&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Starfield, Aurora & Dragon Ember Canvas -->
+  <canvas id="sky-canvas" aria-hidden="true"></canvas>
+
+  <!-- Minimal Mobile-Friendly Top Bar -->
+  <header class="hud-bar" role="banner">
+    <div class="hud-brand">
+      <span class="hud-crest" aria-hidden="true">7</span>
+      <span id="hud-brand-text" class="hud-brand-text">JOHN LUCAS • LEVEL 7</span>
+    </div>
+
+    <div class="hud-actions">
+      <button id="btn-music-toggle" class="hud-btn hud-btn-music" type="button" aria-pressed="true" title="Play or pause the Dragon Rider theme song">
+        <span class="btn-icon" aria-hidden="true">🎵</span>
+        <span class="btn-label">Music On</span>
+      </button>
+      <button id="btn-sound-toggle" class="hud-btn" type="button" aria-pressed="false" title="Toggle dragon sound effects">
+        <span class="btn-icon" aria-hidden="true">🔊</span>
+        <span class="btn-label">SFX</span>
+      </button>
+      <button id="btn-replay-intro" class="hud-btn hidden" type="button" title="Replay dragon egg awakening">
+        <span class="btn-icon" aria-hidden="true">🐉</span>
+        <span class="btn-label">Replay</span>
+      </button>
+    </div>
+  </header>
+
+  <main id="app-root">
+    <!-- =================================================================
+         ACT I: 1-TAP DRAGON AWAKENING + THEME MUSIC LAUNCH
+         ================================================================= -->
+    <section id="gate-section" class="gate-section" aria-label="Dragon Awakening">
+      <div class="gate-inner">
+        <div class="pill-badge" id="gate-badge">
+          <span class="pulse-dot" aria-hidden="true"></span>
+          <span>DRAGON RIDER SUMMONS</span>
+        </div>
+
+        <h1 id="gate-title" class="gate-title">
+          AWAKEN <span data-bind="nephewName">John Lucas</span>'S DRAGON
+        </h1>
+        <p id="gate-subtitle" class="gate-subtitle">
+          Tap the glowing Dragon Egg to open <strong data-bind="nephewName">John Lucas</strong>'s <strong data-bind="turningAge">7</strong>th Birthday Invitation!
+        </p>
+
+        <div class="altar-stage" id="altar-stage">
+          <div id="gate-dragon-mount" class="gate-dragon-mount"></div>
+        </div>
+
+        <div class="gate-controls">
+          <button id="btn-awaken-dragon" class="cta-btn cta-primary cta-large awaken-btn" type="button">
+            🔥 Tap to Hatch Dragon Egg
+          </button>
+          <button id="btn-skip-intro" class="text-link-btn" type="button">
+            Skip straight to invite →
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- =================================================================
+         ACT II: DRAGON-FIRST BIRTHDAY INVITATION
+         ================================================================= -->
+    <section id="invite-section" class="invite-section hidden" aria-label="Birthday Invitation">
+      <!-- 1. Hero Card with Full-Wingspan Interactive Dragon -->
+      <div class="container">
+        <div class="hero-card dragon-scale-bg">
+          <div id="hero-dragon-mount" class="hero-dragon-mount"></div>
+          <p class="hero-tap-hint">✨ Tip: Tap the dragon above for a plasma fire burst!</p>
+
+          <p class="hero-eyebrow">DRAGON RIDER ACADEMY • LEVEL <span data-bind="turningAge">7</span></p>
+          <h1 class="hero-headline">
+            <span data-bind="nephewName" class="hero-name-highlight">John Lucas</span> TURNS
+            <span data-bind="turningAge">7</span>!
+          </h1>
+          <p class="hero-subtitle" data-bind="invitationSubtitle">
+            By Decree of the Dragon Council, you are summoned to celebrate, feast, and soar in honor of our newest Level 7 Dragon Rider!
+          </p>
+
+          <div class="hero-companion-chip">
+            <span>🐉 Partner: <strong data-bind="dragonCompanionName">Shadowbolt</strong></span>
+            <span class="chip-sep" aria-hidden="true">•</span>
+            <span>🗓 <strong data-bind="partyDateDisplay">Thursday, January 7, 2027</strong></span>
+            <span class="chip-sep" aria-hidden="true">•</span>
+            <span>👗 <strong data-bind="dressCode">Wear Your Best</strong></span>
+          </div>
+
+          <!-- Live Countdown Stones -->
+          <div class="countdown-wrapper" aria-label="Party countdown">
+            <div class="countdown-grid" id="countdown-grid">
+              <div class="rune-stone">
+                <span class="stone-value" id="cd-days">00</span>
+                <span class="stone-unit">DAYS</span>
+              </div>
+              <div class="rune-stone">
+                <span class="stone-value" id="cd-hours">00</span>
+                <span class="stone-unit">HOURS</span>
+              </div>
+              <div class="rune-stone">
+                <span class="stone-value" id="cd-mins">00</span>
+                <span class="stone-unit">MINS</span>
+              </div>
+              <div class="rune-stone">
+                <span class="stone-value" id="cd-secs">00</span>
+                <span class="stone-unit">SECS</span>
+              </div>
+            </div>
+            <div class="countdown-live-msg hidden" id="countdown-live-msg"></div>
+          </div>
+
+          <div class="hero-cta-row">
+            <a href="#details-section" class="cta-btn cta-primary cta-large">📍 Time, Map &amp; Dress Code</a>
+            <a href="#seven-traditions-section" class="cta-btn cta-secondary">🐉 The 7 Treasures</a>
+            <a href="#wishes-section" class="cta-btn cta-secondary">🎂 Candles &amp; Wishes</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- 2. Interactive Dragon Wingmate Showcase -->
+      <section id="dragon-picker-section" class="section-block container" aria-labelledby="dragons-heading">
+        <div class="section-intro">
+          <span class="section-kicker">MEET THE FLOCK</span>
+          <h2 id="dragons-heading" class="section-title">Choose Your Party Dragon</h2>
+          <p class="section-desc">
+            Tap any dragon below to hear its roar and pick your wingmate for the celebration!
+          </p>
+        </div>
+
+        <div id="dragon-cards-grid" class="dragon-cards-grid" role="radiogroup" aria-label="Choose a dragon companion">
+          <!-- Populated from DragonArt.DRAGONS -->
+        </div>
+      </section>
+
+      <!-- 2.5. 5-Picture Frame Gallery for John Lucas -->
+      <section id="lucas-gallery-section" class="section-block container" aria-labelledby="gallery-heading">
+        <div class="section-intro">
+          <span class="section-kicker">STAR OF THE FLIGHT</span>
+          <h2 id="gallery-heading" class="section-title">John Lucas's Picture Gallery</h2>
+          <p class="section-desc">
+            Five dragon-framed spots ready for John Lucas's favorite birthday memories!
+          </p>
+        </div>
+
+        <div id="lucas-gallery-grid" class="lucas-gallery-grid">
+          <!-- Populated dynamically from window.PARTY_CONFIG.lucasPhotos -->
+        </div>
+      </section>
+
+      <!-- 3. When, Where, Dress Code & Accurate Map + Calendar -->
+      <section id="details-section" class="section-block container" aria-labelledby="details-heading">
+        <div class="section-intro">
+          <span class="section-kicker">FLIGHT COORDINATES</span>
+          <h2 id="details-heading" class="section-title">When, Where &amp; Dress Code</h2>
+        </div>
+
+        <div class="details-split-grid">
+          <article class="dragon-panel coordinates-card">
+            <div class="card-header-row">
+              <h3>📍 Party Details</h3>
+              <span class="card-rune-tag">JAN 7, 2027</span>
+            </div>
+
+            <div class="coord-item">
+              <span class="coord-icon" aria-hidden="true">🗓</span>
+              <div>
+                <div class="coord-label">DATE &amp; TIME</div>
+                <div class="coord-value" data-bind="partyDateDisplay">Thursday, January 7, 2027</div>
+                <div class="coord-sub" data-bind="partyTimeDisplay">2:00 PM - 5:00 PM</div>
+              </div>
+            </div>
+
+            <div class="coord-item">
+              <span class="coord-icon" aria-hidden="true">🏡</span>
+              <div>
+                <div class="coord-label">LOCATION</div>
+                <div class="coord-value" data-bind="venueName">Zone 5, Sto. Domingo</div>
+                <div class="coord-sub" data-bind="venueAddress">Calabanga, Camarines Sur</div>
+              </div>
+            </div>
+
+            <div class="coord-item">
+              <span class="coord-icon" aria-hidden="true">✨</span>
+              <div>
+                <div class="coord-label">DRESS CODE</div>
+                <div class="coord-value dress-highlight" data-bind="dressCode">Wear Your Best</div>
+                <div class="coord-sub">Look sharp &amp; party-ready for John Lucas's 7th!</div>
+              </div>
+            </div>
+
+            <div class="coord-actions">
+              <a id="link-google-calendar" class="cta-btn cta-primary calendar-primary-btn" href="#" target="_blank" rel="noopener noreferrer">
+                📅 Add to Google Calendar
+              </a>
+              <a id="link-open-maps" class="action-pill" href="#" target="_blank" rel="noopener noreferrer">
+                🗺 Open Google Maps
+              </a>
+              <button id="btn-copy-address" class="action-pill" type="button">
+                📋 Copy Address
+              </button>
+            </div>
+          </article>
+
+          <!-- Embedded Live Map Preview -->
+          <article class="dragon-panel map-preview-card">
+            <div class="card-header-row">
+              <h3>🗺 House Location Map</h3>
+              <span class="card-rune-tag">STO. DOMINGO</span>
+            </div>
+            <div class="map-frame-wrap">
+              <iframe
+                id="map-embed-iframe"
+                title="Map of Zone 5, Sto. Domingo, Calabanga, Camarines Sur"
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade"
+                allowfullscreen
+              ></iframe>
+            </div>
+            <p class="map-caption">
+              📍 <strong>Zone 5, Sto. Domingo, Calabanga, Camarines Sur</strong> — tap <strong>Open Google Maps</strong> for turn-by-turn directions on your phone.
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <!-- 4. THE 7 SACRED DRAGON TREASURES (Replaces Dragon Quest Plan) -->
+      <section id="seven-traditions-section" class="section-block container" aria-labelledby="sevens-heading">
+        <div class="section-intro">
+          <span class="section-kicker">HONOR ROLL FOR LEVEL 7</span>
+          <h2 id="sevens-heading" class="section-title">The 7 Balloons, Flowers, Gifts &amp; Bills</h2>
+          <p class="section-desc">
+            Special loved ones chosen to share a blessing on John Lucas's 7th birthday!
+          </p>
+        </div>
+
+        <div id="seven-traditions-grid" class="sevens-grid">
+          <!-- Populated dynamically from window.PARTY_CONFIG.sevenTraditions -->
+        </div>
+      </section>
+
+      <!-- 5. INTERACTIVE 7 DRAGON CANDLES & BIRTHDAY WISHES WALL (Replaces RSVP & Dragon Pass) -->
+      <section id="wishes-section" class="section-block container" aria-labelledby="wishes-heading">
+        <div class="section-intro">
+          <span class="section-kicker">CELEBRATE WITH JOHN LUCAS</span>
+          <h2 id="wishes-heading" class="section-title">Light the 7 Candles &amp; Send a Wish</h2>
+          <p class="section-desc">
+            Tap the 7 Dragon Candles on the birthday cake, then leave a joyful birthday roar for John Lucas!
+          </p>
+        </div>
+
+        <div class="wishes-grid">
+          <!-- Left: Interactive 7-Candle Dragon Cake -->
+          <article class="dragon-panel cake-panel">
+            <div class="card-header-row">
+              <h3>🎂 7 Dragon-Flame Candles</h3>
+              <span id="candles-counter-tag" class="card-rune-tag">7 / 7 LIT</span>
+            </div>
+
+            <div id="cake-svg-mount" class="cake-svg-mount"></div>
+
+            <p id="cake-status-text" class="cake-status-text">
+              Tap each candle to toggle its dragon flame — or make a big birthday wish!
+            </p>
+
+            <div class="cake-actions">
+              <button id="btn-make-wish" class="cta-btn cta-primary" type="button">
+                🌬 Make a Wish for John Lucas!
+              </button>
+              <button id="btn-relight-candles" class="action-pill" type="button">
+                🔥 Relight All 7
+              </button>
+            </div>
+          </article>
+
+          <!-- Right: Birthday Wish Sender & Live Wish Wall -->
+          <article class="dragon-panel wish-wall-panel">
+            <div class="card-header-row">
+              <h3>💌 Dragon Birthday Wishes</h3>
+              <span class="card-rune-tag">WISH WALL</span>
+            </div>
+
+            <form id="wish-form" class="wish-form" novalidate>
+              <div class="field-group">
+                <label for="wish-sender-name">Your Name *</label>
+                <input id="wish-sender-name" type="text" required placeholder="e.g., Tita Jen, Ninang, or Cousin" maxlength="40" />
+              </div>
+
+              <div class="field-group">
+                <span class="field-label-text">Quick Dragon Blessing (optional tap)</span>
+                <div class="blessing-chips" id="blessing-chips">
+                  <button type="button" class="blessing-chip" data-msg="Happy 7th Birthday, John Lucas! Soar high like a Dragon Rider! 🐉">🐉 Soar High at 7!</button>
+                  <button type="button" class="blessing-chip" data-msg="Wishing you a roaring, awesome 7th birthday, John Lucas! 🔥🎂">🔥 Roaring 7th!</button>
+                  <button type="button" class="blessing-chip" data-msg="May you grow strong, smart, and happy always! See you at the party! 🎉">🎉 Party Blessings!</button>
+                </div>
+              </div>
+
+              <div class="field-group">
+                <label for="wish-message-text">Your Birthday Message *</label>
+                <textarea id="wish-message-text" rows="3" required placeholder="Write a sweet or fun birthday wish for John Lucas..." maxlength="240"></textarea>
+              </div>
+
+              <div class="wish-form-actions">
+                <button id="btn-post-wish" class="cta-btn cta-primary" type="submit">
+                  ✨ Post Wish &amp; Copy to Send
+                </button>
+              </div>
+            </form>
+
+            <div class="wish-wall-list" id="wish-wall-list" aria-live="polite">
+              <!-- Populated with sample + user-posted wishes -->
+            </div>
+          </article>
+        </div>
+      </section>
+
+      <footer class="site-footer container">
+        <p>
+          Crafted with love for <strong data-bind="nephewName">John Lucas</strong>'s <strong data-bind="turningAge">7</strong>th Birthday •
+          January 7, 2027 • Sto. Domingo, Calabanga
+        </p>
+      </footer>
+    </section>
+  </main>
+
+  <!-- Floating Toast Feedback -->
+  <div id="toast-banner" class="toast-banner hidden" role="status" aria-live="polite"></div>
+
+  <script src="config.js"></script>
+  <script src="audio.js"></script>
+  <script src="dragon-scene.js"></script>
+  <script src="dragon-art.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
