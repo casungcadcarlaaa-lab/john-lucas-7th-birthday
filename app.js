@@ -43,6 +43,7 @@
       "btn-skip-intro",
       "invite-section",
       "hero-dragon-mount",
+      "countdown-label",
       "countdown-grid",
       "countdown-live-msg",
       "cd-days",
@@ -127,9 +128,9 @@
       const title = encodeURIComponent(`${name}'s ${age}th Birthday — Dragon Rider Party`);
       const location = encodeURIComponent(fullAddress);
       const details = encodeURIComponent(
-        `Join us for ${name}'s ${age}th Birthday Celebration!\nTime: ${config.partyTimeDisplay}\nDress Code: ${config.dressCode}\nLocation: ${fullAddress}\nGoogle Maps Pin: ${directMapUrl}`
+        `🔔 Today is ${name}'s ${age}th Birthday Celebration!\nDate: ${config.partyDateDisplay}\nTime: ${config.partyTimeDisplay} (Philippine Time)\nDress Code: ${config.dressCode}\nLocation: ${fullAddress}\nGoogle Maps Pin: ${directMapUrl}`
       );
-      el["link-google-calendar"].href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${datesParam}&location=${location}&details=${details}&ctz=Asia/Manila`;
+      el["link-google-calendar"].href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${datesParam}&location=${location}&details=${details}&ctz=Asia/Manila&crm=AVAILABLE&trp=true`;
     }
 
     updateCountdown();
@@ -300,32 +301,66 @@
   }
 
   // ========================================================================
-  // LIVE COUNTDOWN
+  // LIVE COUNTDOWN (EXACT PHILIPPINE TIME + SECOND-SYNCED TICK)
   // ========================================================================
+  function isPartyDayPHT(nowMs, targetMs) {
+    const PHT_OFFSET_MS = 8 * 60 * 60 * 1000;
+    const nowPht = new Date(nowMs + PHT_OFFSET_MS);
+    const targetPht = new Date(targetMs + PHT_OFFSET_MS);
+    return (
+      nowPht.getUTCFullYear() === targetPht.getUTCFullYear() &&
+      nowPht.getUTCMonth() === targetPht.getUTCMonth() &&
+      nowPht.getUTCDate() === targetPht.getUTCDate()
+    );
+  }
+
   function updateCountdown() {
     const target = new Date(config.partyDateISO || "2027-01-07T14:00:00+08:00");
     if (Number.isNaN(target.getTime())) return;
 
-    const diffMs = target.getTime() - Date.now();
+    const nowMs = Date.now();
+    const diffMs = target.getTime() - nowMs;
+    const partyDurationMs = 3 * 60 * 60 * 1000;
+
     if (diffMs <= 0) {
+      if (el["countdown-label"]) el["countdown-label"].classList.add("hidden");
       el["countdown-grid"].classList.add("hidden");
       el["countdown-live-msg"].classList.remove("hidden");
-      const fourHours = 4 * 60 * 60 * 1000;
       el["countdown-live-msg"].textContent =
-        diffMs > -fourHours
-          ? "🔥 JOHN LUCAS'S PARTY IS HAPPENING TODAY!"
-          : `🏆 ${(config.nephewName || "John Lucas").toUpperCase()}'S LEVEL ${config.turningAge || 7} CELEBRATION!`;
+        diffMs > -partyDurationMs
+          ? `🔥 IT'S PARTY TIME! ${(config.nephewName || "John Lucas").toUpperCase()} TURNS ${config.turningAge || 7} TODAY!`
+          : `🏆 ${(config.nephewName || "John Lucas").toUpperCase()}'S ${config.turningAge || 7}TH BIRTHDAY CELEBRATION!`;
       return;
     }
 
     el["countdown-grid"].classList.remove("hidden");
     el["countdown-live-msg"].classList.add("hidden");
 
+    if (el["countdown-label"]) {
+      el["countdown-label"].classList.remove("hidden");
+      el["countdown-label"].textContent = isPartyDayPHT(nowMs, target.getTime())
+        ? "🎉 TODAY IS JAN 7, 2027 • PARTY STARTS IN:"
+        : "COUNTDOWN TO JAN 7, 2027 • 2:00 PM (PHT)";
+    }
+
     const totalSec = Math.floor(diffMs / 1000);
-    el["cd-days"].textContent = String(Math.floor(totalSec / 86400)).padStart(2, "0");
-    el["cd-hours"].textContent = String(Math.floor((totalSec % 86400) / 3600)).padStart(2, "0");
-    el["cd-mins"].textContent = String(Math.floor((totalSec % 3600) / 60)).padStart(2, "0");
-    el["cd-secs"].textContent = String(totalSec % 60).padStart(2, "0");
+    const days = Math.floor(totalSec / 86400);
+    const hours = Math.floor((totalSec % 86400) / 3600);
+    const mins = Math.floor((totalSec % 3600) / 60);
+    const secs = totalSec % 60;
+
+    el["cd-days"].textContent = String(days).padStart(2, "0");
+    el["cd-hours"].textContent = String(hours).padStart(2, "0");
+    el["cd-mins"].textContent = String(mins).padStart(2, "0");
+    el["cd-secs"].textContent = String(secs).padStart(2, "0");
+  }
+
+  function startCountdownLoop() {
+    updateCountdown();
+    const delay = 1000 - (Date.now() % 1000) + 10;
+    setTimeout(() => {
+      startCountdownLoop();
+    }, delay);
   }
 
   // ========================================================================
@@ -815,7 +850,7 @@
     applyConfig();
     wireEvents();
 
-    setInterval(updateCountdown, 1000);
+    startCountdownLoop();
 
     const params = new URLSearchParams(window.location.search);
     if (params.get("unlocked") === "1" || params.get("skip") === "1") {

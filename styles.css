@@ -459,6 +459,25 @@ a {
   max-width: 480px;
 }
 
+.countdown-label {
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.14em;
+  color: var(--accent-primary);
+  margin-bottom: 10px;
+}
+
+.calendar-notify-note {
+  margin: 12px 0 0;
+  font-size: 0.8rem;
+  color: var(--text-dim);
+  text-align: center;
+}
+
+.calendar-notify-note strong {
+  color: var(--text-muted);
+}
+
 .countdown-grid {
   display: grid;
   grid-template-columns: repeat(4, 1fr);
