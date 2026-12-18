@@ -94,7 +94,7 @@
     const initialTheme = bondedDragonId || config.accentTheme || "nightshadow";
     document.documentElement.setAttribute("data-theme", initialTheme);
     window.DragonSky.setTheme(initialTheme);
-    document.title = `${name} Turns ${age}!`;
+    document.title = `${name} Turns ${age}! - Birthday Invitation`;
 
     if (el["hud-brand-text"]) {
       el["hud-brand-text"].textContent = `${name.toUpperCase()} • LEVEL ${age}`;
