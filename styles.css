@@ -434,6 +434,21 @@ a {
   color: #f8fafc;
 }
 
+.chip-with-icon {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.inline-cal-icon {
+  color: var(--accent-primary);
+  flex-shrink: 0;
+}
+
+.btn-cal-svg {
+  flex-shrink: 0;
+}
+
 .chip-sep {
   color: var(--accent-primary);
 }

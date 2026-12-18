@@ -106,15 +106,17 @@
       }
     });
 
-    // Accurate Location Pin (Zone 5, Sto. Domingo, Calabanga, Camarines Sur)
+    // Accurate House Location Pin (13.704618, 123.175167 — Zone 5, Sto. Domingo, Calabanga, Camarines Sur)
     const fullAddress = config.venueFullAddress || `${config.venueName}, ${config.venueAddress}`;
-    const mapsQuery = encodeURIComponent(fullAddress);
+    const lat = config.mapLatitude || 13.704618;
+    const lng = config.mapLongitude || 123.175167;
+    const directMapUrl = config.mapDirectUrl || `https://www.google.com/maps/search/?api=1&query=${lat},${lng}`;
 
     if (el["link-open-maps"]) {
-      el["link-open-maps"].href = `https://www.google.com/maps/search/?api=1&query=${mapsQuery}`;
+      el["link-open-maps"].href = directMapUrl;
     }
     if (el["map-embed-iframe"]) {
-      el["map-embed-iframe"].src = `https://maps.google.com/maps?q=${mapsQuery}&t=&z=16&ie=UTF8&iwloc=A&output=embed`;
+      el["map-embed-iframe"].src = `https://maps.google.com/maps?q=${lat},${lng}&t=&z=17&ie=UTF8&iwloc=A&output=embed`;
     }
 
     // Truly Working "Add to Google Calendar" URL (Jan 7, 2027 2:00 PM - 5:00 PM PHT -> UTC 06:00 - 09:00)
@@ -125,7 +127,7 @@
       const title = encodeURIComponent(`${name}'s ${age}th Birthday — Dragon Rider Party`);
       const location = encodeURIComponent(fullAddress);
       const details = encodeURIComponent(
-        `Join us for ${name}'s ${age}th Birthday Celebration!\nTime: ${config.partyTimeDisplay}\nDress Code: ${config.dressCode}\nLocation: ${fullAddress}`
+        `Join us for ${name}'s ${age}th Birthday Celebration!\nTime: ${config.partyTimeDisplay}\nDress Code: ${config.dressCode}\nLocation: ${fullAddress}\nGoogle Maps Pin: ${directMapUrl}`
       );
       el["link-google-calendar"].href = `https://calendar.google.com/calendar/render?action=TEMPLATE&text=${title}&dates=${datesParam}&location=${location}&details=${details}&ctz=Asia/Manila`;
     }

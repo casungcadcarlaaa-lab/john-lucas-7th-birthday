@@ -20,10 +20,10 @@ window.PARTY_CONFIG = {
   venueName: "Zone 5, Sto. Domingo",
   venueAddress: "Calabanga, Camarines Sur",
   venueFullAddress: "Zone 5, Sto. Domingo, Calabanga, Camarines Sur",
-  // Barangay Sto. Domingo reference coordinates (13.7096, 123.1742) — replace with exact house pin if desired
-  mapLatitude: 13.7096,
-  mapLongitude: 123.1742,
-  mapsQuery: "Zone 5, Sto. Domingo, Calabanga, Camarines Sur",
+  mapLatitude: 13.704618,
+  mapLongitude: 123.175167,
+  mapDirectUrl: "https://maps.app.goo.gl/BtMgtsDTYm2cwBXu7?g_st=afm",
+  mapsQuery: "13.704618,123.175167",
 
   // Dress Code
   dressCode: "Wear Your Best",
