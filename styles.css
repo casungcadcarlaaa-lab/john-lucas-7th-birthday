@@ -611,6 +611,51 @@ a {
   width: 100%;
   height: auto;
   display: block;
+  overflow: visible;
+}
+
+.dragon-fly-group {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dragonSoar 2.8s ease-in-out infinite;
+}
+
+.dragon-choice-card:nth-child(2) .dragon-fly-group {
+  animation-delay: -0.7s;
+}
+
+.dragon-choice-card:nth-child(3) .dragon-fly-group {
+  animation-delay: -1.4s;
+}
+
+.dragon-choice-card:nth-child(4) .dragon-fly-group {
+  animation-delay: -2.1s;
+}
+
+.dragon-fly-wing {
+  transform-box: fill-box;
+  transform-origin: 85% 90%;
+  animation: dragonFlap 0.9s ease-in-out infinite alternate;
+}
+
+.dragon-fly-wing-back {
+  transform-box: fill-box;
+  transform-origin: 85% 90%;
+  animation: dragonFlapBack 0.9s ease-in-out infinite alternate;
+}
+
+.dragon-fly-breath {
+  transform-box: fill-box;
+  transform-origin: left center;
+  animation: dragonBreathPulse 1.4s ease-in-out infinite alternate;
+}
+
+.dragon-choice-card:hover .dragon-fly-wing {
+  animation-duration: 0.45s;
+}
+
+.dragon-choice-card:hover .dragon-fly-wing-back {
+  animation-duration: 0.45s;
 }
 
 .dragon-card-class {
@@ -825,6 +870,10 @@ a {
   font-size: 1.25rem;
 }
 
+.coord-icon-svg {
+  color: var(--accent-primary);
+}
+
 .coord-label {
   font-size: 0.7rem;
   font-weight: 800;
@@ -835,10 +884,6 @@ a {
 .coord-value {
   font-size: 1.04rem;
   font-weight: 700;
-}
-
-.dress-highlight {
-  color: var(--gold);
 }
 
 .coord-sub {
@@ -1281,6 +1326,26 @@ a {
 @keyframes flameFlicker {
   0% { transform: scaleY(0.95) rotate(-1.5deg); }
   100% { transform: scaleY(1.07) rotate(1.5deg); }
+}
+
+@keyframes dragonSoar {
+  0%, 100% { transform: translateY(3px) rotate(-1.8deg); }
+  50% { transform: translateY(-8px) rotate(1.8deg); }
+}
+
+@keyframes dragonFlap {
+  0% { transform: scaleY(1) rotate(0deg); }
+  100% { transform: scaleY(0.76) rotate(-10deg); }
+}
+
+@keyframes dragonFlapBack {
+  0% { transform: scaleY(1) rotate(0deg); }
+  100% { transform: scaleY(0.82) rotate(8deg); }
+}
+
+@keyframes dragonBreathPulse {
+  0% { opacity: 0.78; transform: scale(0.95); }
+  100% { opacity: 1; transform: scale(1.08); }
 }
 
 @keyframes fadeSlideUp {

@@ -30,11 +30,11 @@ window.PARTY_CONFIG = {
 
   // 5-Picture Gallery for John Lucas (add image paths like "photos/1.jpg" later!)
   lucasPhotos: [
-    { src: "", label: "Frame 1", caption: "Our Level 7 Dragon Rider" },
-    { src: "", label: "Frame 2", caption: "Ready for Adventure" },
-    { src: "", label: "Frame 3", caption: "Big Smiles & Big Dreams" },
-    { src: "", label: "Frame 4", caption: "Hero in the Making" },
-    { src: "", label: "Frame 5", caption: "Turning 7 in Style!" }
+    { src: "", label: "Frame 1", caption: "" },
+    { src: "", label: "Frame 2", caption: "" },
+    { src: "", label: "Frame 3", caption: "" },
+    { src: "", label: "Frame 4", caption: "" },
+    { src: "", label: "Frame 5", caption: "" }
   ],
 
   // The 7 Sacred Birthday Traditions

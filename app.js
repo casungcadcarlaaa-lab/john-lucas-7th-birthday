@@ -445,12 +445,15 @@
       const badge = document.createElement("span");
       badge.className = "photo-frame-badge";
       badge.textContent = `PHOTO ${idx + 1}`;
+      bar.appendChild(badge);
 
-      const cap = document.createElement("span");
-      cap.className = "photo-frame-caption";
-      cap.textContent = photo.caption || `Memory ${idx + 1}`;
+      if (photo.caption) {
+        const cap = document.createElement("span");
+        cap.className = "photo-frame-caption";
+        cap.textContent = photo.caption;
+        bar.appendChild(cap);
+      }
 
-      bar.append(badge, cap);
       frame.appendChild(bar);
       grid.appendChild(frame);
     });

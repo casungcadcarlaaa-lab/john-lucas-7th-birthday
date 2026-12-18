@@ -26,24 +26,32 @@ window.DragonArt = (() => {
               <stop offset="100%" stop-color="#020617"/>
             </linearGradient>
           </defs>
-          <circle cx="222" cy="64" r="34" fill="url(#glow-ns)"/>
-          <path d="M186 72 L222 60 L205 69 L232 68 L200 78 Z" fill="#e0f2fe" opacity="0.9"/>
-          <path d="M126 84 C96 22, 38 14, 16 42 C46 50, 58 68, 56 84 C36 82, 22 96, 20 112 C54 100, 82 104, 114 106 Z"
-                fill="url(#body-ns)" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/>
-          <path d="M136 80 C118 24, 76 10, 56 20 C80 34, 94 56, 106 82 Z"
-                fill="#1e293b" stroke="#64748b" stroke-width="1.2" opacity="0.85"/>
-          <path d="M114 88 C78 60, 46 52, 22 46 M112 96 C78 86, 48 88, 24 106"
-                fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.45"/>
-          <path d="M104 106 C76 124, 52 146, 32 142 C44 154, 66 154, 86 138 C104 124, 126 116, 148 106 C162 98, 166 84, 152 74 C138 72, 120 86, 104 106 Z"
-                fill="url(#body-ns)" stroke="#475569" stroke-width="1.5"/>
-          <path d="M36 140 C20 130, 12 142, 24 152 C14 160, 28 166, 42 150 Z" fill="#ef4444" stroke="#fca5a5" stroke-width="1" opacity="0.92"/>
-          <path d="M144 74 C154 58, 174 54, 190 64 C186 74, 174 82, 160 86 L146 92 Z"
-                fill="url(#body-ns)" stroke="#38bdf8" stroke-width="1.4"/>
-          <path d="M148 66 L132 42 L152 60 M158 62 L150 40 L166 58" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
-          <ellipse cx="170" cy="67" rx="5" ry="3.4" fill="#34d399"/>
-          <circle cx="170" cy="67" r="1.7" fill="#020617"/>
-          <circle cx="169" cy="66" r="0.9" fill="#ffffff"/>
-          <path d="M126 86 L134 80 L142 74" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 5"/>
+          <g class="dragon-fly-group">
+            <g class="dragon-fly-breath">
+              <circle cx="222" cy="64" r="34" fill="url(#glow-ns)"/>
+              <path d="M186 72 L222 60 L205 69 L232 68 L200 78 Z" fill="#e0f2fe" opacity="0.9"/>
+            </g>
+            <g class="dragon-fly-wing-back">
+              <path d="M136 80 C118 24, 76 10, 56 20 C80 34, 94 56, 106 82 Z"
+                    fill="#1e293b" stroke="#64748b" stroke-width="1.2" opacity="0.85"/>
+            </g>
+            <g class="dragon-fly-wing">
+              <path d="M126 84 C96 22, 38 14, 16 42 C46 50, 58 68, 56 84 C36 82, 22 96, 20 112 C54 100, 82 104, 114 106 Z"
+                    fill="url(#body-ns)" stroke="#38bdf8" stroke-width="1.5" stroke-linejoin="round"/>
+              <path d="M114 88 C78 60, 46 52, 22 46 M112 96 C78 86, 48 88, 24 106"
+                    fill="none" stroke="#38bdf8" stroke-width="1" opacity="0.45"/>
+            </g>
+            <path d="M104 106 C76 124, 52 146, 32 142 C44 154, 66 154, 86 138 C104 124, 126 116, 148 106 C162 98, 166 84, 152 74 C138 72, 120 86, 104 106 Z"
+                  fill="url(#body-ns)" stroke="#475569" stroke-width="1.5"/>
+            <path d="M36 140 C20 130, 12 142, 24 152 C14 160, 28 166, 42 150 Z" fill="#ef4444" stroke="#fca5a5" stroke-width="1" opacity="0.92"/>
+            <path d="M144 74 C154 58, 174 54, 190 64 C186 74, 174 82, 160 86 L146 92 Z"
+                  fill="url(#body-ns)" stroke="#38bdf8" stroke-width="1.4"/>
+            <path d="M148 66 L132 42 L152 60 M158 62 L150 40 L166 58" fill="#0f172a" stroke="#38bdf8" stroke-width="1.2"/>
+            <ellipse cx="170" cy="67" rx="5" ry="3.4" fill="#34d399"/>
+            <circle cx="170" cy="67" r="1.7" fill="#020617"/>
+            <circle cx="169" cy="66" r="0.9" fill="#ffffff"/>
+            <path d="M126 86 L134 80 L142 74" fill="none" stroke="#38bdf8" stroke-width="2.2" stroke-linecap="round" stroke-dasharray="3 5"/>
+          </g>
         </svg>
       `
     },
@@ -67,17 +75,23 @@ window.DragonArt = (() => {
               <stop offset="100%" stop-color="#1c0a04"/>
             </linearGradient>
           </defs>
-          <circle cx="224" cy="66" r="36" fill="url(#glow-ew)"/>
-          <path d="M186 72 C206 58, 224 58, 240 46 C234 62, 226 68, 244 74 C222 84, 206 82, 186 76 Z" fill="#fbbf24" opacity="0.9"/>
-          <path d="M130 84 C112 24, 58 14, 30 40 C52 54, 62 70, 58 86 C36 86, 26 98, 30 114 C62 102, 88 104, 118 106 Z"
-                fill="url(#body-ew)" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round"/>
-          <path d="M114 104 C88 124, 54 140, 38 126 C30 116, 44 108, 54 116 C64 124, 88 112, 112 94 C132 80, 152 78, 164 88 C164 102, 142 114, 114 104 Z"
-                fill="url(#body-ew)" stroke="#fb923c" stroke-width="1.4"/>
-          <path d="M152 84 C162 66, 178 62, 194 70 C188 80, 176 88, 162 90 Z" fill="url(#body-ew)" stroke="#fbbf24" stroke-width="1.4"/>
-          <path d="M156 70 C142 44, 128 40, 120 48 C134 52, 144 60, 150 72 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1"/>
-          <circle cx="174" cy="73" r="3.6" fill="#fef08a"/>
-          <circle cx="174" cy="73" r="1.5" fill="#1c0a04"/>
-          <path d="M122 88 L128 74 L135 84 L142 70 L149 80" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+          <g class="dragon-fly-group">
+            <g class="dragon-fly-breath">
+              <circle cx="224" cy="66" r="36" fill="url(#glow-ew)"/>
+              <path d="M186 72 C206 58, 224 58, 240 46 C234 62, 226 68, 244 74 C222 84, 206 82, 186 76 Z" fill="#fbbf24" opacity="0.9"/>
+            </g>
+            <g class="dragon-fly-wing">
+              <path d="M130 84 C112 24, 58 14, 30 40 C52 54, 62 70, 58 86 C36 86, 26 98, 30 114 C62 102, 88 104, 118 106 Z"
+                    fill="url(#body-ew)" stroke="#f59e0b" stroke-width="1.6" stroke-linejoin="round"/>
+            </g>
+            <path d="M114 104 C88 124, 54 140, 38 126 C30 116, 44 108, 54 116 C64 124, 88 112, 112 94 C132 80, 152 78, 164 88 C164 102, 142 114, 114 104 Z"
+                  fill="url(#body-ew)" stroke="#fb923c" stroke-width="1.4"/>
+            <path d="M152 84 C162 66, 178 62, 194 70 C188 80, 176 88, 162 90 Z" fill="url(#body-ew)" stroke="#fbbf24" stroke-width="1.4"/>
+            <path d="M156 70 C142 44, 128 40, 120 48 C134 52, 144 60, 150 72 Z" fill="#f59e0b" stroke="#fef3c7" stroke-width="1.1"/>
+            <circle cx="174" cy="73" r="3.6" fill="#fef08a"/>
+            <circle cx="174" cy="73" r="1.5" fill="#1c0a04"/>
+            <path d="M122 88 L128 74 L135 84 L142 70 L149 80" fill="none" stroke="#fbbf24" stroke-width="2" stroke-linecap="round"/>
+          </g>
         </svg>
       `
     },
@@ -97,15 +111,19 @@ window.DragonArt = (() => {
             </linearGradient>
           </defs>
           <path d="M22 48 C68 38, 96 54, 138 38 M20 132 C76 146, 118 134, 162 150"
-                fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="7 5" opacity="0.55"/>
-          <path d="M130 82 L44 20 L78 72 L24 80 L84 98 L54 124 L120 100 Z"
-                fill="url(#body-sg)" stroke="#67e8f9" stroke-width="1.5" stroke-linejoin="round"/>
-          <path d="M100 100 C78 120, 60 138, 42 150 C66 142, 96 124, 122 108 C142 94, 160 86, 172 78 C160 70, 142 74, 124 84 Z"
-                fill="url(#body-sg)" stroke="#38bdf8" stroke-width="1.4"/>
-          <path d="M162 78 L206 70 L174 88 Z" fill="url(#body-sg)" stroke="#67e8f9" stroke-width="1.4"/>
-          <path d="M156 72 L134 38 L166 66 M164 70 L150 32 L174 66" fill="#22d3ee" stroke="#cffafe" stroke-width="1.1"/>
-          <circle cx="177" cy="76" r="3.4" fill="#fef08a"/>
-          <circle cx="177" cy="76" r="1.4" fill="#082f49"/>
+                fill="none" stroke="#22d3ee" stroke-width="1.6" stroke-dasharray="7 5" opacity="0.55" class="dragon-fly-breath"/>
+          <g class="dragon-fly-group">
+            <g class="dragon-fly-wing">
+              <path d="M130 82 L44 20 L78 72 L24 80 L84 98 L54 124 L120 100 Z"
+                    fill="url(#body-sg)" stroke="#67e8f9" stroke-width="1.5" stroke-linejoin="round"/>
+            </g>
+            <path d="M100 100 C78 120, 60 138, 42 150 C66 142, 96 124, 122 108 C142 94, 160 86, 172 78 C160 70, 142 74, 124 84 Z"
+                  fill="url(#body-sg)" stroke="#38bdf8" stroke-width="1.4"/>
+            <path d="M162 78 L206 70 L174 88 Z" fill="url(#body-sg)" stroke="#67e8f9" stroke-width="1.4"/>
+            <path d="M156 72 L134 38 L166 66 M164 70 L150 32 L174 66" fill="#22d3ee" stroke="#cffafe" stroke-width="1.1"/>
+            <circle cx="177" cy="76" r="3.4" fill="#fef08a"/>
+            <circle cx="177" cy="76" r="1.4" fill="#082f49"/>
+          </g>
         </svg>
       `
     },
@@ -124,16 +142,22 @@ window.DragonArt = (() => {
               <stop offset="100%" stop-color="#022c22"/>
             </linearGradient>
           </defs>
-          <path d="M70 112 C52 122, 42 114, 34 102 C24 110, 26 128, 42 132 C60 134, 82 124, 98 118 C124 126, 156 120, 170 104 C180 90, 170 72, 150 68 C122 66, 94 80, 70 112 Z"
-                fill="url(#body-bh)" stroke="#34d399" stroke-width="1.6"/>
-          <path d="M120 74 C104 42, 74 38, 68 56 C78 68, 96 74, 114 78 Z" fill="#10b981" fill-opacity="0.72" stroke="#a7f3d0" stroke-width="1.3"/>
-          <path d="M132 72 C122 38, 96 32, 88 50 C98 62, 112 70, 124 74 Z" fill="url(#body-bh)" stroke="#6ee7b7" stroke-width="1.3"/>
-          <path d="M162 80 C176 68, 198 70, 208 84 C206 98, 186 108, 166 102 Z" fill="url(#body-bh)" stroke="#34d399" stroke-width="1.5"/>
-          <path d="M196 76 L214 56 L204 82 Z" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.2"/>
-          <circle cx="184" cy="83" r="3.6" fill="#fef08a"/>
-          <circle cx="184" cy="83" r="1.5" fill="#022c22"/>
-          <ellipse cx="116" cy="94" rx="11" ry="6" fill="none" stroke="#6ee7b7" stroke-width="1.3" opacity="0.65"/>
-          <ellipse cx="138" cy="92" rx="12" ry="7" fill="none" stroke="#6ee7b7" stroke-width="1.3" opacity="0.65"/>
+          <g class="dragon-fly-group">
+            <g class="dragon-fly-wing-back">
+              <path d="M132 72 C122 38, 96 32, 88 50 C98 62, 112 70, 124 74 Z" fill="url(#body-bh)" stroke="#6ee7b7" stroke-width="1.3"/>
+            </g>
+            <g class="dragon-fly-wing">
+              <path d="M120 74 C104 42, 74 38, 68 56 C78 68, 96 74, 114 78 Z" fill="#10b981" fill-opacity="0.72" stroke="#a7f3d0" stroke-width="1.3"/>
+            </g>
+            <path d="M70 112 C52 122, 42 114, 34 102 C24 110, 26 128, 42 132 C60 134, 82 124, 98 118 C124 126, 156 120, 170 104 C180 90, 170 72, 150 68 C122 66, 94 80, 70 112 Z"
+                  fill="url(#body-bh)" stroke="#34d399" stroke-width="1.6"/>
+            <path d="M162 80 C176 68, 198 70, 208 84 C206 98, 186 108, 166 102 Z" fill="url(#body-bh)" stroke="#34d399" stroke-width="1.5"/>
+            <path d="M196 76 L214 56 L204 82 Z" fill="#fbbf24" stroke="#fef3c7" stroke-width="1.2"/>
+            <circle cx="184" cy="83" r="3.6" fill="#fef08a"/>
+            <circle cx="184" cy="83" r="1.5" fill="#022c22"/>
+            <ellipse cx="116" cy="94" rx="11" ry="6" fill="none" stroke="#6ee7b7" stroke-width="1.3" opacity="0.65"/>
+            <ellipse cx="138" cy="92" rx="12" ry="7" fill="none" stroke="#6ee7b7" stroke-width="1.3" opacity="0.65"/>
+          </g>
         </svg>
       `
     }
